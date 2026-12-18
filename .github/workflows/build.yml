@@ -1,0 +1,59 @@
+name: Build
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+  workflow_dispatch:        # кнопка «Run workflow» на вкладке Actions
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      # Gradle ставится самим workflow'ом — gradle-wrapper.jar в репозитории не нужен.
+      # ForgeGradle 6.0 рассчитан на Gradle 8.1.1.
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: 8.1.1
+
+      - name: Build mod
+        shell: bash          # включает pipefail: при ошибке сборки шаг красный
+        run: gradle build --stacktrace 2>&1 | tee build.log
+
+      - name: Show build errors in summary
+        if: failure()
+        shell: bash
+        run: |
+          {
+            echo '## Ошибки сборки (скопируйте и отправьте)'
+            echo '```'
+            grep -E "error:|What went wrong|Could not|Execution failed|FAILURE" -A3 build.log | head -150 || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: ponyrpg-jar
+          path: build/libs/*.jar
+          if-no-files-found: error
+
+      - name: Upload full log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: build.log
