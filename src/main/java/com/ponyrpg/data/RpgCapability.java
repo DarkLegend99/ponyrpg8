@@ -58,6 +58,7 @@ public final class RpgCapability {
                 to.copyFrom(from);
                 if (event.isWasDeath()) {
                     to.flying = false;
+                    to.beamOn = false;
                     to.rageEnd = 0L;
                     to.rageGauge = 0f;
                 }
