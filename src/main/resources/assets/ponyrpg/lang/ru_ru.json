@@ -34,8 +34,6 @@
   "race.ponyrpg.changeling": "Чейнджлинг",
   "race.ponyrpg.changeling.desc": "Сила 1, ловкость 1, магия 3. Летает медленнее пегаса. Клавиша M — таблица обликов: мобы и игроки, бывавшие в мире; облики открываются уровнями. Облик даёт плюсы и минусы моба (рыбы дышат только в воде, хранитель слеп, но «слышит» шум) и способность на R (ведьма — круговое меню зелий, хранитель — звуковая волна).",
   "race.ponyrpg.changeling.short": "Летает, превращается (M), у облика есть плюсы, минусы и способность на R.",
-  "spell.ponyrpg.bolt": "Магический снаряд",
-  "spell.ponyrpg.bolt.desc": "Луч магии бьёт по цели.",
   "spell.ponyrpg.heal": "Исцеление",
   "spell.ponyrpg.heal.desc": "Лечит вас.",
   "spell.ponyrpg.fireball": "Огненный удар",
@@ -155,5 +153,8 @@
   "hud.ponyrpg.spell_cd": "%s: %s с",
   "hud.ponyrpg.spell_ready": "[%s] %s",
   "hud.ponyrpg.witch": "[%s] Зелье «%s» ×%s",
-  "hud.ponyrpg.witch_choose": "[Shift+%s] Выбрать зелье"
+  "hud.ponyrpg.witch_choose": "[Shift+%s] Выбрать зелье",
+  "spell.ponyrpg.beam": "Магический луч",
+  "spell.ponyrpg.beam.desc": "Непрерывный луч из рога, следует за направлением взгляда. R — включить, ещё раз R — выключить. Цвет магии зависит от цвета шерсти.",
+  "hud.ponyrpg.beam_on": "[%s] Луч включён — нажать, чтобы выключить"
 }
