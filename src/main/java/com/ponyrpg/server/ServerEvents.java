@@ -9,6 +9,7 @@ import com.ponyrpg.data.Race;
 import com.ponyrpg.data.RpgCapability;
 import com.ponyrpg.data.SeenPlayers;
 import com.ponyrpg.data.Stat;
+import com.ponyrpg.data.Spell;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.server.level.ServerPlayer;
@@ -75,6 +76,7 @@ public final class ServerEvents {
         if (d != null) {
             d.hasLast = false;
             d.flying = false;
+            d.beamOn = false;
             d.ensureSpellSelection();
         }
         ServerLogic.applyAttributes(p);
@@ -86,7 +88,7 @@ public final class ServerEvents {
     public static void onRespawn(PlayerEvent.PlayerRespawnEvent e) {
         if (!(e.getEntity() instanceof ServerPlayer p)) return;
         PlayerRpgData d = RpgCapability.get(p);
-        if (d != null) d.hasLast = false;
+        if (d != null) { d.hasLast = false; d.beamOn = false; }
         ServerLogic.applyAttributes(p);
         p.refreshDimensions();
         ServerLogic.sync(p);
@@ -96,7 +98,7 @@ public final class ServerEvents {
     public static void onDimension(PlayerEvent.PlayerChangedDimensionEvent e) {
         if (!(e.getEntity() instanceof ServerPlayer p)) return;
         PlayerRpgData d = RpgCapability.get(p);
-        if (d != null) d.hasLast = false;
+        if (d != null) { d.hasLast = false; d.beamOn = false; }
         p.refreshDimensions();
         ServerLogic.sync(p);
     }
@@ -190,6 +192,12 @@ public final class ServerEvents {
         if (d.rageEnd != 0L && d.rageEnd <= now) {
             d.rageEnd = 0L;
             d.dirty = true;
+        }
+
+        if (d.beamOn) {
+            if (!d.race.canCast || !p.isAlive() || p.isSpectator() || d.isRaging(now) || d.selected() != Spell.BEAM)
+                SpellCaster.setBeam(p, d, false);
+            else SpellCaster.tickBeam(p, d, now);
         }
 
         // --- плюсы и минусы облика чейнджлинга

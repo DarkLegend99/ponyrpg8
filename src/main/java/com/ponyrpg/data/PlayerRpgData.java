@@ -33,6 +33,7 @@ public class PlayerRpgData {
     // --- синхронизируемые, но не сохраняемые ---
     public long rageEnd = 0L;              // игровое время окончания ярости
     public boolean flying = false;
+    public boolean beamOn = false;
     public long mobCd = 0L;                // перезарядка способности облика (R)
     public long castEnd = 0L;              // игровое время конца анимации колдовства
     public final long[] spellCd = new long[Spell.values().length];
@@ -55,6 +56,13 @@ public class PlayerRpgData {
     public int xp(Stat s) { return xp[s.ordinal()]; }
 
     public boolean canFly() { return created && race.canFly() && !(race == Race.CHANGELING && FormTraits.isAquaticId(form)); }
+
+    public int magicColor() {
+        float r=((coat>>16)&255)/255f, g=((coat>>8)&255)/255f, b=(coat&255)/255f;
+        float m=Math.max(r,Math.max(g,b));
+        if(m<0.04f) return 0xFFFFFF;
+        return (Math.round(r/m*255)<<16)|(Math.round(g/m*255)<<8)|Math.round(b/m*255);
+    }
 
     public boolean isRaging(long gameTime) { return rageEnd > gameTime; }
 
@@ -80,6 +88,7 @@ public class PlayerRpgData {
         rageGauge = 0f;
         rageEnd = 0L;
         flying = false;
+        beamOn = false;
         witchCharges = 0;
         mobCd = 0L;
         selectedSpell = 0;
@@ -93,6 +102,7 @@ public class PlayerRpgData {
         created = false;
         form = "";
         flying = false;
+        beamOn = false;
         rageEnd = 0L;
         rageGauge = 0f;
         dirty = true;
@@ -184,6 +194,7 @@ public class PlayerRpgData {
             t.putLong("mobCd", mobCd);
             t.putLong("castEnd", castEnd);
             t.putBoolean("flying", flying);
+            t.putBoolean("beam", beamOn);
             t.putLongArray("cd", spellCd);
         }
         return t;
@@ -219,6 +230,7 @@ public class PlayerRpgData {
             mobCd = t.getLong("mobCd");
             castEnd = t.getLong("castEnd");
             flying = t.getBoolean("flying");
+            beamOn = t.getBoolean("beam");
             long[] cd = t.getLongArray("cd");
             for (int i = 0; i < spellCd.length; i++) spellCd[i] = i < cd.length ? cd[i] : 0L;
         }

@@ -4,7 +4,7 @@ import net.minecraft.network.chat.Component;
 
 /** Заклинания. Открываются по уровню магии. */
 public enum Spell {
-    BOLT("bolt", 1, 30),
+    BEAM("beam", 1, 10),
     HEAL("heal", 2, 120),
     FIREBALL("fireball", 3, 50),
     BLINK("blink", 5, 80),

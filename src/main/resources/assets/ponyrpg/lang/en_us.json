@@ -34,8 +34,6 @@
   "race.ponyrpg.changeling": "Changeling",
   "race.ponyrpg.changeling.desc": "Strength 1, agility 1, magic 3. Flies slower than a pegasus. Press M for the forms table: mobs and players who have been in the world; forms unlock with levels. A form grants the mob's pros and cons (fish breathe only in water, the warden is blind but \"hears\" noise) and an ability on R (witch - radial potion menu, warden - sonic boom).",
   "race.ponyrpg.changeling.short": "Flies, shapeshifts (M); forms bring pros, cons and an ability on R.",
-  "spell.ponyrpg.bolt": "Magic Bolt",
-  "spell.ponyrpg.bolt.desc": "A beam of magic strikes the target.",
   "spell.ponyrpg.heal": "Heal",
   "spell.ponyrpg.heal.desc": "Heals you.",
   "spell.ponyrpg.fireball": "Fire Strike",
@@ -155,5 +153,8 @@
   "hud.ponyrpg.spell_cd": "%s: %s s",
   "hud.ponyrpg.spell_ready": "[%s] %s",
   "hud.ponyrpg.witch": "[%s] Potion \"%s\" x%s",
-  "hud.ponyrpg.witch_choose": "[Shift+%s] Choose a potion"
+  "hud.ponyrpg.witch_choose": "[Shift+%s] Choose a potion",
+  "spell.ponyrpg.beam": "Magic Beam",
+  "spell.ponyrpg.beam.desc": "A continuous beam from your horn that follows your gaze. R - turn on, R again - turn off. Its color comes from your coat.",
+  "hud.ponyrpg.beam_on": "[%s] Beam active - press to stop"
 }

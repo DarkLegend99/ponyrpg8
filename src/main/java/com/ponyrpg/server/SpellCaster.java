@@ -13,6 +13,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.entity.LivingEntity;
@@ -30,7 +31,7 @@ import java.util.List;
 public final class SpellCaster {
     private SpellCaster() {}
 
-    record Hit(LivingEntity entity, Vec3 pos) {}
+    public record Hit(LivingEntity entity, Vec3 pos) {}
 
     public static void cast(ServerPlayer p, PlayerRpgData d) {
         if (!d.race.canCast) return;
@@ -40,6 +41,15 @@ public final class SpellCaster {
             return;
         }
         Spell s = d.selected();
+        if (s == Spell.BEAM) {
+            if (d.beamOn) { setBeam(p, d, false); return; }
+            long now = p.level().getGameTime();
+            if (now < d.spellCd[s.ordinal()]) return;
+            d.spellCd[s.ordinal()] = now + s.cooldown;
+            setBeam(p, d, true);
+            d.castEnd = now + Balance.CAST_TICKS;
+            return;
+        }
         long now = p.level().getGameTime();
         if (now < d.spellCd[s.ordinal()]) return;
 
@@ -48,7 +58,7 @@ public final class SpellCaster {
         ServerLevel level = (ServerLevel) p.level();
 
         boolean ok = switch (s) {
-            case BOLT -> bolt(p, level, power);
+            case BEAM -> false;
             case HEAL -> heal(p, level, power);
             case FIREBALL -> fireball(p, level, power, mag);
             case BLINK -> blink(p, level, mag);
@@ -67,8 +77,10 @@ public final class SpellCaster {
 
     // ------------------------------------------------------------------ вспомогательное
     static Hit trace(ServerPlayer p, double range) {
-        Vec3 eye = p.getEyePosition();
-        Vec3 look = p.getLookAngle();
+        return trace(p, p.getEyePosition(), p.getLookAngle(), range);
+    }
+
+    public static Hit trace(Entity p, Vec3 eye, Vec3 look, double range) {
         Vec3 end = eye.add(look.scale(range));
         BlockHitResult bhr = p.level().clip(new ClipContext(eye, end, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, p));
         boolean blockHit = bhr.getType() != HitResult.Type.MISS;
@@ -79,6 +91,25 @@ public final class SpellCaster {
                 e -> !e.isSpectator() && e.isPickable() && e instanceof LivingEntity, maxDist * maxDist);
         if (ehr != null && ehr.getEntity() instanceof LivingEntity le) return new Hit(le, ehr.getLocation());
         return new Hit(null, blockHit ? bhr.getLocation() : end);
+    }
+
+    public static void setBeam(ServerPlayer p, PlayerRpgData d, boolean on) {
+        if (d.beamOn == on) return;
+        d.beamOn = on;
+        d.dirty = true;
+        p.level().playSound(null, p.getX(), p.getY(), p.getZ(),
+                on ? SoundEvents.BEACON_ACTIVATE : SoundEvents.BEACON_DEACTIVATE, SoundSource.PLAYERS, 0.6f, 1.7f);
+    }
+
+    public static void tickBeam(ServerPlayer p, PlayerRpgData d, long now) {
+        int mag = d.level(Stat.MAGIC);
+        Hit h = trace(p, Balance.beamRange(mag));
+        if (h.entity() != null && now % Balance.BEAM_HIT_TICKS == 0L) {
+            h.entity().hurt(magic(p), (float) Balance.beamDamage(mag));
+            ServerLogic.gainXp(p, d, Stat.MAGIC, 1);
+        }
+        if (now % 30 == 0L)
+            p.level().playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 0.2f, 1.9f);
     }
 
     static void beam(ServerLevel level, Vec3 from, Vec3 to, net.minecraft.core.particles.ParticleOptions particle) {
@@ -97,19 +128,6 @@ public final class SpellCaster {
     }
 
     // ------------------------------------------------------------------ заклинания
-    private static boolean bolt(ServerPlayer p, ServerLevel level, double power) {
-        Hit h = trace(p, 24);
-        Vec3 from = p.getEyePosition().add(0, -0.2, 0);
-        beam(level, from, h.pos(), ParticleTypes.WITCH);
-        beam(level, from, h.pos(), ParticleTypes.END_ROD);
-        if (h.entity() != null) {
-            h.entity().hurt(magic(p), (float) (4.0 * power));
-            level.sendParticles(ParticleTypes.ENCHANTED_HIT, h.pos().x, h.pos().y, h.pos().z, 12, 0.2, 0.2, 0.2, 0.2);
-        }
-        level.playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.EVOKER_CAST_SPELL, SoundSource.PLAYERS, 0.9f, 1.4f);
-        return true;
-    }
-
     private static boolean heal(ServerPlayer p, ServerLevel level, double power) {
         p.heal((float) (4.0 * power));
         level.sendParticles(ParticleTypes.HEART, p.getX(), p.getY() + 1.2, p.getZ(), 8, 0.4, 0.4, 0.4, 0.0);
