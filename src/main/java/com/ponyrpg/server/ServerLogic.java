@@ -178,7 +178,10 @@ public final class ServerLogic {
                 }
             }
             case Packets.Action.CYCLE_SPELL -> {
-                if (d.race.canCast) d.cycleSpell();
+                if (d.race.canCast) {
+                    d.cycleSpell();
+                    if (d.beamOn && d.selected() != com.ponyrpg.data.Spell.BEAM) SpellCaster.setBeam(p, d, false);
+                }
             }
             case Packets.Action.KIRIN_RAGE -> KirinAbility.activate(p, d);
             default -> { }
