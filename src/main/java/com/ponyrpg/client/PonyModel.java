@@ -130,6 +130,10 @@ public final class PonyModel {
     }
 
     /** Преобразования от корня до копыта (для предмета в руке). */
+    public void applyHornTip(PoseStack ps) {
+        model.applyChain(ps, gSpell >= 0 ? gSpell : gHead);
+    }
+
     public void applyHoof(PoseStack ps, boolean left) {
         model.applyChain(ps, left ? gLegFL : gLegFR);
     }
