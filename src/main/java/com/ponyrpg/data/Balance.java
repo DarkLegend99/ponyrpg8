@@ -4,6 +4,10 @@ package com.ponyrpg.data;
 public final class Balance {
     private Balance() {}
 
+    public static final int BEAM_HIT_TICKS = 10;
+    public static double beamRange(int mag) { return 16.0 + 0.5 * mag; }
+    public static double beamDamage(int mag) { return 3.0 * spellPower(mag); }
+
     public static final int MAX_LEVEL = 25;
     public static final float RAGE_MAX = 100f;
     public static final int RAGE_TICKS = 200;          // 10 секунд
