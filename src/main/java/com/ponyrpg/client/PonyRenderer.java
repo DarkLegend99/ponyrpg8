@@ -33,6 +33,21 @@ public final class PonyRenderer {
         boolean flying = player == mc.player ? ClientFlight.active : d.flying;
         boolean wingsOut = flying && d.race.canFly();
 
+        PonyModel.Pose pose = pose(player, d, pt, flying, wingsOut);
+
+        renderNameTag(player, ps, buf, light);
+
+        ps.pushPose();
+        applyRoot(player, d, pt, ps, flying);
+        model.setupAnim(pose);
+        int overlay = LivingEntityRenderer.getOverlayCoords(player, 0.0F);
+        model.render(ps, buf, light, overlay, d, wingsOut, pose.cast() >= 0f);
+        renderHeldItem(player, model, ps, buf, light);
+        ps.popPose();
+    }
+
+    public static PonyModel.Pose pose(Player player, PlayerRpgData d, float pt, boolean flying, boolean wingsOut) {
+        Minecraft mc = Minecraft.getInstance();
         float bodyRot = Mth.rotLerp(pt, player.yBodyRotO, player.yBodyRot);
         float headRot = Mth.rotLerp(pt, player.yHeadRotO, player.yHeadRot);
         float netYaw = Mth.clamp(Mth.wrapDegrees(headRot - bodyRot), -75f, 75f);
@@ -44,13 +59,22 @@ public final class PonyRenderer {
         float limbAmount = player.isPassenger() ? 0f : Math.min(1f, (float) Math.sqrt(mx * mx + mz * mz) * 4f);
         float limbSwing = Mth.lerp(pt, player.walkDistO, player.walkDist) * 6f;
         float attack = player.getAttackAnim(pt) > 0f ? player.getAttackAnim(pt) : -1f;
-        long now = player.level().getGameTime();
-        float cast = d.castEnd > now ? (Balance.CAST_TICKS - (d.castEnd - now) + pt) / 20f : -1f;
         boolean mining = player == mc.player && mc.gameMode != null && mc.gameMode.isDestroying();
 
-        renderNameTag(player, ps, buf, light);
+        return new PonyModel.Pose(limbSwing, limbAmount, age, netYaw, pitch, flying, wingsOut,
+                player.isSwimming(), player.isSprinting(), attack, mining, castTime(player,d,pt));
+    }
 
-        ps.pushPose();
+    public static float castTime(Player player, PlayerRpgData d, float pt) {
+        if (d.beamOn && d.race == com.ponyrpg.data.Race.UNICORN)
+            return ((player.tickCount + pt) % Balance.CAST_TICKS) / 20f;
+        long now = player.level().getGameTime();
+        return d.castEnd > now ? (Balance.CAST_TICKS - (d.castEnd - now) + pt) / 20f : -1f;
+    }
+
+    public static void applyRoot(Player player, PlayerRpgData d, float pt, PoseStack ps, boolean flying) {
+        float bodyRot = Mth.rotLerp(pt, player.yBodyRotO, player.yBodyRot);
+        float pitch = Mth.lerp(pt, player.xRotO, player.getXRot());
         ps.mulPose(Axis.YP.rotationDegrees(180.0F - bodyRot));
         if (flying) {
             ps.translate(0.0, 0.85, 0.0);
@@ -61,12 +85,6 @@ public final class PonyRenderer {
         ps.scale(-s, -s, s);
         ps.translate(0.0, -1.501, 0.0);
 
-        model.setupAnim(new PonyModel.Pose(limbSwing, limbAmount, age, netYaw, pitch, flying, wingsOut,
-                player.isSwimming(), player.isSprinting(), attack, mining, cast));
-        int overlay = LivingEntityRenderer.getOverlayCoords(player, 0.0F);
-        model.render(ps, buf, light, overlay, d, wingsOut, cast >= 0f);
-        renderHeldItem(player, model, ps, buf, light);
-        ps.popPose();
     }
 
     private static void renderHeldItem(Player player, PonyModel model, PoseStack ps, MultiBufferSource buf, int light) {
