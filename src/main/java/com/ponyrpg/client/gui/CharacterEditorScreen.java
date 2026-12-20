@@ -1,5 +1,6 @@
 package com.ponyrpg.client.gui;
 
+import com.mojang.blaze3d.vertex.PoseStack;
 import com.ponyrpg.client.RpgCapabilityHelper;
 import com.ponyrpg.data.PlayerRpgData;
 import com.ponyrpg.data.Race;
@@ -272,9 +273,18 @@ public class CharacterEditorScreen extends Screen {
         }
         g.drawString(font, race.displayName().copy().withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD), ix, iy, 0xFFFFFF, false);
         g.drawString(font, sb.toString(), ix, iy + 11, 0xFFFFFF, false);
-        List<FormattedCharSequence> lines = font.split(race.shortDescription(), cw);
-        for (int i = 0; i < Math.min(7, lines.size()); i++) {
-            g.drawString(font, lines.get(i), ix, iy + 24 + i * 9, 0xC8C0E0, false);
+        // полное описание расы; если не помещается — уплотняем строки
+        List<FormattedCharSequence> lines = font.split(race.description(), cw);
+        int areaH = height - 8 - (iy + 24);
+        float lineH = Math.min(9f, areaH / (float) Math.max(1, lines.size()));
+        float sc = lineH / 9f;
+        for (int i = 0; i < lines.size(); i++) {
+            PoseStack ps = g.pose();
+            ps.pushPose();
+            ps.translate(ix, iy + 24 + i * lineH, 0);
+            ps.scale(sc, sc, 1f);
+            g.drawString(font, lines.get(i), 0, 0, 0xC8C0E0, false);
+            ps.popPose();
         }
         super.render(g, mx, my, pt);
     }
