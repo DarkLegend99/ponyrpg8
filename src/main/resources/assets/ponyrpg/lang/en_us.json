@@ -156,5 +156,9 @@
   "hud.ponyrpg.witch_choose": "[Shift+%s] Choose a potion",
   "spell.ponyrpg.beam": "Magic Beam",
   "spell.ponyrpg.beam.desc": "A continuous beam from your horn that follows your gaze. R - turn on, R again - turn off. Its color comes from your coat.",
-  "hud.ponyrpg.beam_on": "[%s] Beam active - press to stop"
+  "hud.ponyrpg.beam_on": "[%s] Beam active - press to stop",
+  "cmd.ponyrpg.add": "%s: level %s (+%s).",
+  "cmd.ponyrpg.add_all": "All stats raised (requested +%s), within racial caps.",
+  "cmd.ponyrpg.add_maxed": "%s is already at the racial cap (%s).",
+  "cmd.ponyrpg.max": "All stats set to the racial cap."
 }
