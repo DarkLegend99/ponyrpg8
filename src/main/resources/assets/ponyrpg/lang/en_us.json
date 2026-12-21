@@ -160,6 +160,8 @@
   "cmd.ponyrpg.add_maxed": "%s is already at the racial cap (%s).",
   "cmd.ponyrpg.max": "All stats set to the racial cap.",
   "spell.ponyrpg.shot": "Magic Shot",
-  "spell.ponyrpg.shot.desc": "A bolt of magic flies where you look and damages whatever it hits. Its color comes from your coat.",
-  "entity.ponyrpg.magic_shot": "Magic Shot"
+  "spell.ponyrpg.shot.desc": "A short beam of magic flies where you look. Two charges, recharging one at a time. Color comes from your coat.",
+  "entity.ponyrpg.magic_shot": "Magic Shot",
+  "msg.ponyrpg.no_charges": "Out of charges - wait to recharge.",
+  "hud.ponyrpg.shot_charges": "[%s] %s x%s/%s"
 }
