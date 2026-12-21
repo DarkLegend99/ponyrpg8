@@ -66,7 +66,7 @@ S = {
    'Непрерывный луч из рога, следует за направлением взгляда. R — включить, ещё раз R — выключить. Цвет магии зависит от цвета шерсти.',
    'A continuous beam from your horn that follows your gaze. R - turn on, R again - turn off. Its color comes from your coat.'),
  'heal': ('Исцеление', 'Heal', 'Лечит вас.', 'Heals you.'),
- 'fireball': ('Огненный удар', 'Fire Strike', 'Поджигает цель.', 'Sets the target ablaze.'),
+ 'shot': ('Магический выстрел', 'Magic Shot', 'Сгусток магии летит туда, куда вы смотрите, и наносит урон при попадании. Цвет — от цвета шерсти.', 'A bolt of magic flies where you look and damages whatever it hits. Its color comes from your coat.'),
  'blink': ('Телепорт', 'Blink', 'Короткий прыжок по линии взгляда.', 'A short teleport along your line of sight.'),
  'frost': ('Ледяная волна', 'Frost Nova', 'Замораживает и замедляет врагов вокруг.', 'Freezes and slows nearby enemies.'),
  'lightning': ('Молния', 'Lightning', 'Бьёт молнией туда, куда вы смотрите.', 'Calls lightning where you look.'),
@@ -76,6 +76,8 @@ S = {
 for k, (rn, en, rd, ed) in S.items():
     t('spell.ponyrpg.' + k, rn, en)
     t('spell.ponyrpg.%s.desc' % k, rd, ed)
+
+t('entity.ponyrpg.magic_shot', 'Магический выстрел', 'Magic Shot')
 
 # способности обликов
 A = {
