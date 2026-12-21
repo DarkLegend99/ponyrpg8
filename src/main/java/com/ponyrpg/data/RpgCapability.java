@@ -59,6 +59,8 @@ public final class RpgCapability {
                 if (event.isWasDeath()) {
                     to.flying = false;
                     to.beamOn = false;
+                    to.shotCharges = Balance.SHOT_MAX_CHARGES;
+                    to.shotRechargeEnd = 0L;
                     to.rageEnd = 0L;
                     to.rageGauge = 0f;
                 }
