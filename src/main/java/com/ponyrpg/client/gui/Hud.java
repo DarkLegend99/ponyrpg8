@@ -93,16 +93,20 @@ public final class Hud {
         // ---- Текущее заклинание (только единороги)
         if (!d.knownSpells().isEmpty()) {
             Spell s = d.selected();
-            if (s == Spell.BEAM && d.beamOn) {
+            if (s == Spell.SHOT) {
+                Component line = Component.translatable("hud.ponyrpg.shot_charges",
+                        ClientSetup.KEY_CAST.getTranslatedKeyMessage(), s.displayName(), d.shotCharges, Balance.SHOT_MAX_CHARGES);
+                g.drawString(font, line, x, y, d.shotCharges > 0 ? Stat.MAGIC.color : 0xAAAAAA, true);
+            } else if (s == Spell.BEAM && d.beamOn) {
                 g.drawString(font, Component.translatable("hud.ponyrpg.beam_on", ClientSetup.KEY_CAST.getTranslatedKeyMessage()),
                         x, y, 0xFF000000 | d.magicColor(), true);
-                return;
+            } else {
+                long cd = d.spellCd[s.ordinal()] - now;
+                Component line = cd > 0
+                        ? Component.translatable("hud.ponyrpg.spell_cd", s.displayName(), String.format(java.util.Locale.ROOT, "%.1f", cd / 20.0))
+                        : Component.translatable("hud.ponyrpg.spell_ready", ClientSetup.KEY_CAST.getTranslatedKeyMessage(), s.displayName());
+                g.drawString(font, line, x, y, cd > 0 ? 0xAAAAAA : Stat.MAGIC.color, true);
             }
-            long cd = d.spellCd[s.ordinal()] - now;
-            Component line = cd > 0
-                    ? Component.translatable("hud.ponyrpg.spell_cd", s.displayName(), String.format(java.util.Locale.ROOT, "%.1f", cd / 20.0))
-                    : Component.translatable("hud.ponyrpg.spell_ready", ClientSetup.KEY_CAST.getTranslatedKeyMessage(), s.displayName());
-            g.drawString(font, line, x, y, cd > 0 ? 0xAAAAAA : Stat.MAGIC.color, true);
         }
     }
 }
