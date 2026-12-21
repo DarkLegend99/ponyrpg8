@@ -3,8 +3,11 @@ package com.ponyrpg.client;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.ponyrpg.PonyRpgMod;
 import com.ponyrpg.client.gui.Hud;
+import com.ponyrpg.entity.PonyEntities;
+import com.ponyrpg.client.MagicShotRenderer;
 import net.minecraft.client.KeyMapping;
 import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.client.event.RegisterGuiOverlaysEvent;
 import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -30,6 +33,11 @@ public final class ClientSetup {
         event.register(KEY_FORMS);
         event.register(KEY_CAST);
         event.register(KEY_NEXT_SPELL);
+    }
+
+    @SubscribeEvent
+    public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerEntityRenderer(PonyEntities.MAGIC_SHOT.get(), MagicShotRenderer::new);
     }
 
     @SubscribeEvent
