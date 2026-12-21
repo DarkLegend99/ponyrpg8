@@ -19,7 +19,7 @@ import net.minecraft.world.phys.EntityHitResult;
 public class MagicShot extends ThrowableProjectile {
     private static final EntityDataAccessor<Integer> COLOR =
             SynchedEntityData.defineId(MagicShot.class, EntityDataSerializers.INT);
-    private static final int LIFETIME = 60;   // тиков полёта
+    private static final int LIFETIME = 40;   // тиков полёта
 
     private float damage = 6f;
 
