@@ -40,8 +40,8 @@ public class MagicShotRenderer extends EntityRenderer<MagicShot> {
         Vec3 vel = e.getDeltaMovement();
         Vec3 dir = vel.lengthSqr() > 1.0E-6 ? vel.normalize() : new Vec3(0, 0, 1);
         float age = e.tickCount + pt;
-        float len = 1.15f;                                   // длина короткого луча
-        float w = 0.16f * (1f + 0.1f * Mth.sin(age * 1.3f)); // толщина с лёгкой пульсацией
+        float len = 1.6f;                                                       // немного длиннее
+        float w = BeamModel.BASE_RADIUS * 2f * (1f + 0.1f * Mth.sin(age * 1.3f)); // толщина как у луча
 
         ps.pushPose();
         ps.translate(0.0, e.getBbHeight() * 0.5, 0.0);
@@ -53,9 +53,9 @@ public class MagicShotRenderer extends EntityRenderer<MagicShot> {
         beamQuad(ps, vc, len, w, r, g, b, 0.9f);
         ps.mulPose(Axis.ZP.rotationDegrees(-90));
         // высветленное ядро, как у основного луча
-        beamQuad(ps, vc, len, w * 0.45f, cr, cg, cb, 1f);
+        beamQuad(ps, vc, len, w * 0.38f, cr, cg, cb, 1f);
         ps.mulPose(Axis.ZP.rotationDegrees(90));
-        beamQuad(ps, vc, len, w * 0.45f, cr, cg, cb, 1f);
+        beamQuad(ps, vc, len, w * 0.38f, cr, cg, cb, 1f);
         ps.popPose();
         super.render(e, yaw, pt, ps, buf, light);
     }
