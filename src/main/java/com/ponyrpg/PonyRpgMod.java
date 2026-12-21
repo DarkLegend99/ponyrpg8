@@ -1,5 +1,6 @@
 package com.ponyrpg;
 
+import com.ponyrpg.entity.PonyEntities;
 import com.ponyrpg.net.Net;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
@@ -11,6 +12,7 @@ public class PonyRpgMod {
 
     public PonyRpgMod() {
         FMLJavaModLoadingContext.get().getModEventBus().addListener(this::commonSetup);
+        PonyEntities.ENTITIES.register(FMLJavaModLoadingContext.get().getModEventBus());
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {
