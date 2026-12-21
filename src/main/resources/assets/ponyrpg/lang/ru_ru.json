@@ -36,8 +36,6 @@
   "race.ponyrpg.changeling.short": "Летает, превращается (M), у облика есть плюсы, минусы и способность на R.",
   "spell.ponyrpg.heal": "Исцеление",
   "spell.ponyrpg.heal.desc": "Лечит вас.",
-  "spell.ponyrpg.fireball": "Огненный удар",
-  "spell.ponyrpg.fireball.desc": "Поджигает цель.",
   "spell.ponyrpg.blink": "Телепорт",
   "spell.ponyrpg.blink.desc": "Короткий прыжок по линии взгляда.",
   "spell.ponyrpg.frost": "Ледяная волна",
@@ -160,5 +158,8 @@
   "cmd.ponyrpg.add": "%s: уровень %s (+%s).",
   "cmd.ponyrpg.add_all": "Все характеристики повышены (запрошено +%s), в пределах расы.",
   "cmd.ponyrpg.add_maxed": "%s уже на пределе расы (%s).",
-  "cmd.ponyrpg.max": "Все характеристики — на пределе расы."
+  "cmd.ponyrpg.max": "Все характеристики — на пределе расы.",
+  "spell.ponyrpg.shot": "Магический выстрел",
+  "spell.ponyrpg.shot.desc": "Сгусток магии летит туда, куда вы смотрите, и наносит урон при попадании. Цвет — от цвета шерсти.",
+  "entity.ponyrpg.magic_shot": "Магический выстрел"
 }
