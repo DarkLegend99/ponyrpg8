@@ -35,6 +35,9 @@ public final class Balance {
     /** Множитель силы заклинаний. */
     public static double spellPower(int mag) { return 1.0 + 0.07 * (mag - 1); }
 
+    /** Урон магического выстрела. */
+    public static double shotDamage(int mag) { return 6.0 * spellPower(mag); }
+
     /** Множитель перезарядки заклинаний (меньше = быстрее). */
     public static double spellCdMult(int mag) { return Math.max(0.5, 1.0 - 0.02 * (mag - 1)); }
 
