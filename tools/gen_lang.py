@@ -66,7 +66,7 @@ S = {
    'Непрерывный луч из рога, следует за направлением взгляда. R — включить, ещё раз R — выключить. Цвет магии зависит от цвета шерсти.',
    'A continuous beam from your horn that follows your gaze. R - turn on, R again - turn off. Its color comes from your coat.'),
  'heal': ('Исцеление', 'Heal', 'Лечит вас.', 'Heals you.'),
- 'shot': ('Магический выстрел', 'Magic Shot', 'Сгусток магии летит туда, куда вы смотрите, и наносит урон при попадании. Цвет — от цвета шерсти.', 'A bolt of magic flies where you look and damages whatever it hits. Its color comes from your coat.'),
+ 'shot': ('Магический выстрел', 'Magic Shot', 'Короткий луч магии летит по взгляду. Два заряда, восстанавливаются по одному. Цвет — от цвета шерсти.', 'A short beam of magic flies where you look. Two charges, recharging one at a time. Color comes from your coat.'),
  'blink': ('Телепорт', 'Blink', 'Короткий прыжок по линии взгляда.', 'A short teleport along your line of sight.'),
  'frost': ('Ледяная волна', 'Frost Nova', 'Замораживает и замедляет врагов вокруг.', 'Freezes and slows nearby enemies.'),
  'lightning': ('Молния', 'Lightning', 'Бьёт молнией туда, куда вы смотрите.', 'Calls lightning where you look.'),
@@ -118,6 +118,7 @@ t('msg.ponyrpg.rage_started', 'ЯРОСТЬ! Вы не контролирует�
 t('msg.ponyrpg.too_tired', 'Слишком устали для полёта.', 'Too tired to fly.')
 t('msg.ponyrpg.no_ability', 'У вашей расы нет активной способности на эту клавишу.', 'Your race has no active ability on this key.')
 t('msg.ponyrpg.not_changeling', 'Превращаться умеют только чейнджлинги.', 'Only changelings can shapeshift.')
+t('msg.ponyrpg.no_charges', 'Заряды закончились — подождите.', 'Out of charges - wait to recharge.')
 
 # команды
 t('cmd.ponyrpg.fail', 'Не удалось: персонаж не создан или неверная характеристика.', 'Failed: character not created or unknown stat.')
@@ -192,6 +193,7 @@ t('hud.ponyrpg.rage_active', 'ЯРОСТЬ!', 'RAGE!')
 t('hud.ponyrpg.stamina', 'Выносливость', 'Stamina')
 t('hud.ponyrpg.spell_cd', '%s: %s с', '%s: %s s')
 t('hud.ponyrpg.spell_ready', '[%s] %s', '[%s] %s')
+t('hud.ponyrpg.shot_charges', '[%s] %s ×%s/%s', '[%s] %s x%s/%s')
 t('hud.ponyrpg.witch', '[%s] Зелье «%s» ×%s', '[%s] Potion "%s" x%s')
 t('hud.ponyrpg.witch_choose', '[Shift+%s] Выбрать зелье', '[Shift+%s] Choose a potion')
 t('hud.ponyrpg.beam_on', '[%s] Луч включён — нажать, чтобы выключить', '[%s] Beam active - press to stop')
