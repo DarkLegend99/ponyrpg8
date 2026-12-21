@@ -16,7 +16,7 @@ public final class PonyEntities {
 
     public static final RegistryObject<EntityType<MagicShot>> MAGIC_SHOT = ENTITIES.register("magic_shot",
             () -> EntityType.Builder.<MagicShot>of(MagicShot::new, MobCategory.MISC)
-                    .sized(0.35f, 0.35f)
+                    .sized(0.25f, 0.25f)
                     .clientTrackingRange(4)
                     .updateInterval(10)
                     .build("magic_shot"));
