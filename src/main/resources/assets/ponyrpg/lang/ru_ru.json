@@ -160,6 +160,8 @@
   "cmd.ponyrpg.add_maxed": "%s уже на пределе расы (%s).",
   "cmd.ponyrpg.max": "Все характеристики — на пределе расы.",
   "spell.ponyrpg.shot": "Магический выстрел",
-  "spell.ponyrpg.shot.desc": "Сгусток магии летит туда, куда вы смотрите, и наносит урон при попадании. Цвет — от цвета шерсти.",
-  "entity.ponyrpg.magic_shot": "Магический выстрел"
+  "spell.ponyrpg.shot.desc": "Короткий луч магии летит по взгляду. Два заряда, восстанавливаются по одному. Цвет — от цвета шерсти.",
+  "entity.ponyrpg.magic_shot": "Магический выстрел",
+  "msg.ponyrpg.no_charges": "Заряды закончились — подождите.",
+  "hud.ponyrpg.shot_charges": "[%s] %s ×%s/%s"
 }
