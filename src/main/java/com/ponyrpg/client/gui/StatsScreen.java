@@ -1,5 +1,6 @@
 package com.ponyrpg.client.gui;
 
+import com.mojang.blaze3d.vertex.PoseStack;
 import com.ponyrpg.client.ClientSetup;
 import com.ponyrpg.client.RpgCapabilityHelper;
 import com.ponyrpg.data.Balance;
@@ -11,7 +12,10 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
+import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.util.Mth;
+
+import java.util.List;
 
 import java.util.Locale;
 
@@ -130,6 +134,26 @@ public class StatsScreen extends Screen {
             float dsc = UiText.fit(font, desc, Math.max(0.6f, 28 * f / 8f), (th.descMaxX() - th.nameX()) * f);
             UiText.draw(g, font, desc, nx, oy + (cy + th.dyDesc()) * f, dsc, th.descColor(), UiText.LEFT, false);
         }
+        // описание расы на свободной нижней панели пергамента
+        float bx0 = ox + th.bottomX0() * f, bx1 = ox + th.bottomX1() * f;
+        float by0 = oy + th.bottomY0() * f, by1 = oy + th.bottomY1() * f;
+        float availW = bx1 - bx0 - 16 * f;
+        float availH = by1 - by0 - 6 * f;
+        float ds = Math.max(0.5f, 30 * f / 8f);
+        List<FormattedCharSequence> desc = font.split(d.race.description(), Math.max(40, (int) (availW / ds)));
+        while (desc.size() * 9f * ds > availH && ds > 0.45f) {   // не влезает — уменьшаем шрифт
+            ds *= 0.9f;
+            desc = font.split(d.race.description(), Math.max(40, (int) (availW / ds)));
+        }
+        float textH = desc.size() * 9f * ds;
+        PoseStack ps = g.pose();
+        ps.pushPose();
+        ps.translate(bx0 + 8 * f, by0 + ((by1 - by0) - textH) / 2f, 0);
+        ps.scale(ds, ds, 1f);
+        for (int i = 0; i < desc.size(); i++) {
+            g.drawString(font, desc.get(i), 0, i * 9, th.descColor(), false);
+        }
+        ps.popPose();
         super.render(g, mx, my, pt);
     }
 }

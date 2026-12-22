@@ -6,7 +6,7 @@ import net.minecraft.network.chat.Component;
 public enum Spell {
     BEAM("beam", 1, 10),
     HEAL("heal", 2, 120),
-    FIREBALL("fireball", 3, 50),
+    SHOT("shot", 3, 50),
     BLINK("blink", 5, 80),
     FROST("frost", 8, 140),
     LIGHTNING("lightning", 12, 160),

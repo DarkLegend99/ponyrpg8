@@ -77,6 +77,8 @@ public final class ServerEvents {
             d.hasLast = false;
             d.flying = false;
             d.beamOn = false;
+            d.shotCharges = Balance.SHOT_MAX_CHARGES;
+            d.shotRechargeEnd = 0L;
             d.ensureSpellSelection();
         }
         ServerLogic.applyAttributes(p);
@@ -88,7 +90,12 @@ public final class ServerEvents {
     public static void onRespawn(PlayerEvent.PlayerRespawnEvent e) {
         if (!(e.getEntity() instanceof ServerPlayer p)) return;
         PlayerRpgData d = RpgCapability.get(p);
-        if (d != null) { d.hasLast = false; d.beamOn = false; }
+        if (d != null) {
+            d.hasLast = false;
+            d.beamOn = false;
+            d.shotCharges = Balance.SHOT_MAX_CHARGES;
+            d.shotRechargeEnd = 0L;
+        }
         ServerLogic.applyAttributes(p);
         p.refreshDimensions();
         ServerLogic.sync(p);
@@ -98,7 +105,12 @@ public final class ServerEvents {
     public static void onDimension(PlayerEvent.PlayerChangedDimensionEvent e) {
         if (!(e.getEntity() instanceof ServerPlayer p)) return;
         PlayerRpgData d = RpgCapability.get(p);
-        if (d != null) { d.hasLast = false; d.beamOn = false; }
+        if (d != null) {
+            d.hasLast = false;
+            d.beamOn = false;
+            d.shotCharges = Balance.SHOT_MAX_CHARGES;
+            d.shotRechargeEnd = 0L;
+        }
         p.refreshDimensions();
         ServerLogic.sync(p);
     }
@@ -198,6 +210,13 @@ public final class ServerEvents {
             if (!d.race.canCast || !p.isAlive() || p.isSpectator() || d.isRaging(now) || d.selected() != Spell.BEAM)
                 SpellCaster.setBeam(p, d, false);
             else SpellCaster.tickBeam(p, d, now);
+        }
+
+        // --- восстановление зарядов магического выстрела
+        if (d.shotCharges < Balance.SHOT_MAX_CHARGES && d.shotRechargeEnd > 0L && now >= d.shotRechargeEnd) {
+            d.shotCharges++;
+            d.shotRechargeEnd = d.shotCharges < Balance.SHOT_MAX_CHARGES ? now + Balance.SHOT_RECHARGE_TICKS : 0L;
+            d.dirty = true;
         }
 
         // --- плюсы и минусы облика чейнджлинга

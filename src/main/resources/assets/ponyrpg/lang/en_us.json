@@ -36,8 +36,6 @@
   "race.ponyrpg.changeling.short": "Flies, shapeshifts (M); forms bring pros, cons and an ability on R.",
   "spell.ponyrpg.heal": "Heal",
   "spell.ponyrpg.heal.desc": "Heals you.",
-  "spell.ponyrpg.fireball": "Fire Strike",
-  "spell.ponyrpg.fireball.desc": "Sets the target ablaze.",
   "spell.ponyrpg.blink": "Blink",
   "spell.ponyrpg.blink.desc": "A short teleport along your line of sight.",
   "spell.ponyrpg.frost": "Frost Nova",
@@ -156,5 +154,14 @@
   "hud.ponyrpg.witch_choose": "[Shift+%s] Choose a potion",
   "spell.ponyrpg.beam": "Magic Beam",
   "spell.ponyrpg.beam.desc": "A continuous beam from your horn that follows your gaze. R - turn on, R again - turn off. Its color comes from your coat.",
-  "hud.ponyrpg.beam_on": "[%s] Beam active - press to stop"
+  "hud.ponyrpg.beam_on": "[%s] Beam active - press to stop",
+  "cmd.ponyrpg.add": "%s: level %s (+%s).",
+  "cmd.ponyrpg.add_all": "All stats raised (requested +%s), within racial caps.",
+  "cmd.ponyrpg.add_maxed": "%s is already at the racial cap (%s).",
+  "cmd.ponyrpg.max": "All stats set to the racial cap.",
+  "spell.ponyrpg.shot": "Magic Shot",
+  "spell.ponyrpg.shot.desc": "A short beam of magic flies where you look. Two charges, recharging one at a time. Color comes from your coat.",
+  "entity.ponyrpg.magic_shot": "Magic Shot",
+  "msg.ponyrpg.no_charges": "Out of charges - wait to recharge.",
+  "hud.ponyrpg.shot_charges": "[%s] %s x%s/%s"
 }

@@ -7,6 +7,9 @@ import org.joml.Matrix4f;
 /** Animated six-sided beam, local +Z. Render with lightning QUADS. */
 public final class BeamModel {
     private static final int SIDES = 6;
+
+    /** Базовый радиус оболочки луча (блоки). Общий с магическим выстрелом. */
+    public static final float BASE_RADIUS = 0.14f;
     public void render(PoseStack ps, VertexConsumer vc, float len, float time, float phase, int magic, boolean hit) {
         if (len < 0.05f) return;
         Matrix4f m = ps.last().pose();
@@ -31,7 +34,7 @@ public final class BeamModel {
         }
     }
     private static float width(float z,float len,float t,float p){
-        return .14f*(1+.18f*Mth.sin(t*6-z*1.4f+p))*Mth.clamp((len-z)/.6f,.25f,1f)*Mth.clamp(z/.35f,.45f,1f);
+        return BASE_RADIUS*(1+.18f*Mth.sin(t*6-z*1.4f+p))*Mth.clamp((len-z)/.6f,.25f,1f)*Mth.clamp(z/.35f,.45f,1f);
     }
     private static void tube(Matrix4f m,VertexConsumer v,float z0,float z1,float r0,float r1,float a0,float a1,float r,float g,float b,float a){
         for(int s=0;s<SIDES;s++){

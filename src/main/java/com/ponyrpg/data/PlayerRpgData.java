@@ -34,6 +34,8 @@ public class PlayerRpgData {
     public long rageEnd = 0L;              // игровое время окончания ярости
     public boolean flying = false;
     public boolean beamOn = false;
+    public int shotCharges = 2;          // заряды магического выстрела
+    public long shotRechargeEnd = 0L;    // когда восстановится следующий заряд
     public long mobCd = 0L;                // перезарядка способности облика (R)
     public long castEnd = 0L;              // игровое время конца анимации колдовства
     public final long[] spellCd = new long[Spell.values().length];
@@ -89,6 +91,8 @@ public class PlayerRpgData {
         rageEnd = 0L;
         flying = false;
         beamOn = false;
+        shotCharges = Balance.SHOT_MAX_CHARGES;
+        shotRechargeEnd = 0L;
         witchCharges = 0;
         mobCd = 0L;
         selectedSpell = 0;
@@ -103,6 +107,8 @@ public class PlayerRpgData {
         form = "";
         flying = false;
         beamOn = false;
+        shotCharges = Balance.SHOT_MAX_CHARGES;
+        shotRechargeEnd = 0L;
         rageEnd = 0L;
         rageGauge = 0f;
         dirty = true;
@@ -195,6 +201,8 @@ public class PlayerRpgData {
             t.putLong("castEnd", castEnd);
             t.putBoolean("flying", flying);
             t.putBoolean("beam", beamOn);
+            t.putInt("shotCharges", shotCharges);
+            t.putLong("shotRecharge", shotRechargeEnd);
             t.putLongArray("cd", spellCd);
         }
         return t;
@@ -231,6 +239,8 @@ public class PlayerRpgData {
             castEnd = t.getLong("castEnd");
             flying = t.getBoolean("flying");
             beamOn = t.getBoolean("beam");
+            shotCharges = Math.max(0, Math.min(Balance.SHOT_MAX_CHARGES, t.getInt("shotCharges")));
+            shotRechargeEnd = t.getLong("shotRecharge");
             long[] cd = t.getLongArray("cd");
             for (int i = 0; i < spellCd.length; i++) spellCd[i] = i < cd.length ? cd[i] : 0L;
         }

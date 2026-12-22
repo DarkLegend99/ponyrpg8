@@ -35,6 +35,14 @@ public final class Balance {
     /** Множитель силы заклинаний. */
     public static double spellPower(int mag) { return 1.0 + 0.07 * (mag - 1); }
 
+    public static final int SHOT_MAX_CHARGES = 2;        // зарядов у выстрела
+    public static final int SHOT_RECHARGE_TICKS = 50;    // один заряд за 2.5 с
+    public static final int SHOT_SPAM_TICKS = 5;         // антиспам между выстрелами
+    public static final float SHOT_SPEED = 2.2f;
+
+    /** Урон магического выстрела (за один заряд). */
+    public static double shotDamage(int mag) { return 5.0 * spellPower(mag); }
+
     /** Множитель перезарядки заклинаний (меньше = быстрее). */
     public static double spellCdMult(int mag) { return Math.max(0.5, 1.0 - 0.02 * (mag - 1)); }
 

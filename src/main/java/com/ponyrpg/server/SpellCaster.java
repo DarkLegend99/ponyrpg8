@@ -2,6 +2,7 @@ package com.ponyrpg.server;
 
 import com.ponyrpg.data.Balance;
 import com.ponyrpg.data.PlayerRpgData;
+import com.ponyrpg.entity.MagicShot;
 import com.ponyrpg.data.Spell;
 import com.ponyrpg.data.Stat;
 import net.minecraft.core.particles.ParticleTypes;
@@ -50,6 +51,10 @@ public final class SpellCaster {
             d.castEnd = now + Balance.CAST_TICKS;
             return;
         }
+        if (s == Spell.SHOT) {          // выстрел тратит заряд, а не обычный КД
+            castShot(p, d);
+            return;
+        }
         long now = p.level().getGameTime();
         if (now < d.spellCd[s.ordinal()]) return;
 
@@ -60,7 +65,7 @@ public final class SpellCaster {
         boolean ok = switch (s) {
             case BEAM -> false;
             case HEAL -> heal(p, level, power);
-            case FIREBALL -> fireball(p, level, power, mag);
+            case SHOT -> false;
             case BLINK -> blink(p, level, mag);
             case FROST -> frost(p, level, power, mag);
             case LIGHTNING -> lightning(p, level);
@@ -112,17 +117,6 @@ public final class SpellCaster {
             p.level().playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 0.2f, 1.9f);
     }
 
-    static void beam(ServerLevel level, Vec3 from, Vec3 to, net.minecraft.core.particles.ParticleOptions particle) {
-        Vec3 dir = to.subtract(from);
-        double len = dir.length();
-        if (len < 0.01) return;
-        Vec3 step = dir.scale(1.0 / len);
-        for (double t = 0.8; t < len; t += 0.45) {
-            Vec3 pt = from.add(step.scale(t));
-            level.sendParticles(particle, pt.x, pt.y, pt.z, 1, 0.02, 0.02, 0.02, 0.0);
-        }
-    }
-
     private static DamageSource magic(ServerPlayer p) {
         return p.damageSources().indirectMagic(p, p);
     }
@@ -135,17 +129,30 @@ public final class SpellCaster {
         return true;
     }
 
-    private static boolean fireball(ServerPlayer p, ServerLevel level, double power, int mag) {
-        Hit h = trace(p, 28);
-        Vec3 from = p.getEyePosition().add(0, -0.2, 0);
-        beam(level, from, h.pos(), ParticleTypes.FLAME);
-        level.sendParticles(ParticleTypes.LAVA, h.pos().x, h.pos().y, h.pos().z, 8, 0.3, 0.3, 0.3, 0.0);
-        if (h.entity() != null) {
-            h.entity().hurt(magic(p), (float) (5.0 * power));
-            h.entity().setSecondsOnFire(4 + mag / 4);
+    // ------------------------------------------------------------------ магический выстрел (2 заряда, короткий луч, без частиц)
+    private static void castShot(ServerPlayer p, PlayerRpgData d) {
+        long now = p.level().getGameTime();
+        if (now < d.spellCd[Spell.SHOT.ordinal()]) return;
+        if (d.shotCharges <= 0) {
+            p.displayClientMessage(Component.translatable("msg.ponyrpg.no_charges"), true);
+            return;
         }
-        level.playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.BLAZE_SHOOT, SoundSource.PLAYERS, 1.0f, 1.0f);
-        return true;
+        d.shotCharges--;
+        if (d.shotRechargeEnd <= now) d.shotRechargeEnd = now + Balance.SHOT_RECHARGE_TICKS;
+        d.spellCd[Spell.SHOT.ordinal()] = now + Balance.SHOT_SPAM_TICKS;
+        d.castEnd = now + Balance.CAST_TICKS;
+
+        ServerLevel level = (ServerLevel) p.level();
+        int mag = d.level(Stat.MAGIC);
+        MagicShot s = new MagicShot(level, p, (float) Balance.shotDamage(mag));
+        s.setMagicColor(d.magicColor());
+        Vec3 look = p.getLookAngle();
+        s.setPos(p.getX() + look.x * 0.5, p.getEyeY() + 0.3 + look.y * 0.5, p.getZ() + look.z * 0.5);
+        s.shoot(look.x, look.y, look.z, Balance.SHOT_SPEED, 0.0f);
+        level.addFreshEntity(s);
+        level.playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.9f, 1.7f);
+        ServerLogic.gainXp(p, d, Stat.MAGIC, 3);
+        d.dirty = true;
     }
 
     private static boolean blink(ServerPlayer p, ServerLevel level, int mag) {
