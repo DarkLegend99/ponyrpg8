@@ -40,8 +40,8 @@ public class MagicShotRenderer extends EntityRenderer<MagicShot> {
         Vec3 vel = e.getDeltaMovement();
         Vec3 dir = vel.lengthSqr() > 1.0E-6 ? vel.normalize() : new Vec3(0, 0, 1);
         float age = e.tickCount + pt;
-        float len = 1.85f;                                                      // немного длиннее
-        float w = BeamModel.BASE_RADIUS * 2.6f * (1f + 0.1f * Mth.sin(age * 1.3f)); // более толстый луч
+        float len = 2.6f;                                                        // заметно длиннее
+        float w = BeamModel.BASE_RADIUS * 5f * (1f + 0.1f * Mth.sin(age * 1.3f)); // значительно толще основного луча
 
         ps.pushPose();
         ps.translate(0.0, e.getBbHeight() * 0.5, 0.0);
